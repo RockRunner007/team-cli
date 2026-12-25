@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: node:24
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the locked packages
+        run: npm ci --ignore-scripts
+      - name: Check the code
+        run: npx --no-install eslint .
+      - name: Run a sample command
+        run: |
+          mkdir /tmp/commands
+          echo "module.exports = { title: 'hello', description: 'Sample', action: () => console.log('it works') }" > /tmp/commands/command-hello.js
+          echo "require('$PWD/index.js')('/tmp/commands', '/tmp')" > /tmp/cli.js
+          node /tmp/cli.js hello | grep "it works"
