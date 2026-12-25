@@ -11,9 +11,5 @@ updates:
           - "minor"
           - "patch"
     ignore:
-      - dependency-name: "commander"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "eslint"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "eslint-plugin-promise"
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
