@@ -19,8 +19,9 @@
     "winston-daily-rotate-file": "^5.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
-    "neostandard": "^0.14.2"
+    "globals": "^17.15.1"
   },
   "overrides": {
     "uri-js": "npm:uri-js-replace@1.0.3"
