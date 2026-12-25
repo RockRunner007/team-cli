@@ -29,7 +29,7 @@ const _init = (logPath) => {
   logger.add(new transports.Console({
     format: combine(
       colorize(),
-      printf(info => `[${info.level}] ${info.message}`)
+      printf(info => `[${info.level}] ${info.message}`),
     ),
   }))
 }
